@@ -3,11 +3,16 @@
 	import { upperCaseFirst } from 'upper-case-first';
 	import { toasts, ToastContainer, FlatToast } from 'svelte-toasts';
 	import { onMount } from 'svelte';
+	import posthog from 'posthog-js';
 
 	const symbols = ['!', '@', '#', '$', '%', '&', '/'];
 
 	onMount(() => createPassword());
 
+	const sendAnalytics = (key, value) => {
+		console.log(key, value);
+		posthog.capture(key, value);
+	}
 	const showToast = () => {
 		toasts.add({
 			title: 'Success',
@@ -73,7 +78,10 @@
 		/>
 		<button
 			type="button"
-			on:click={() => createPassword()}
+			on:click={() => {
+				sendAnalytics('user_action', { property: 'new_password' });
+				createPassword()
+			}}
 			class="text-white bg-green-700 hover:bg-green-800 focus:ring-4 focus:outline-none focus:ring-green-300 font-medium rounded-lg text-sm mx-1 px-4 py-2 dark:bg-green-600 dark:hover:bg-green-700 dark:focus:ring-green-800"
 		>
 			<svg
@@ -92,7 +100,10 @@
 		</button>
 		<button
 			type="button"
-			on:click={() => copyPassword()}
+			on:click={() => {
+				sendAnalytics('user_action', { property: 'clicked_copy' });
+				copyPassword()}
+				}
 			class="text-white bg-green-700 hover:bg-green-800 focus:ring-4 focus:outline-none focus:ring-green-300 font-medium rounded-lg text-sm mx-1 px-4 py-2 dark:bg-green-600 dark:hover:bg-green-700 dark:focus:ring-green-800"
 		>
 			<svg

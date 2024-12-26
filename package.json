@@ -31,6 +31,7 @@
 	},
 	"type": "module",
 	"dependencies": {
+		"posthog-js": "^1.203.1",
 		"random-words": "^2.0.1",
 		"svelte-toasts": "^1.1.2",
 		"upper-case-first": "^3.0.0"
