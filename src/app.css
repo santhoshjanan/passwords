@@ -1,3 +1,5 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Vibe Brutalism is loaded via app.html */
+/* Custom styles can be added here if needed */
+body {
+	font-family: var(--vb-font-family, 'Space Grotesk', 'Arial Black', sans-serif);
+}
